@@ -172,7 +172,7 @@ footer a.mail { font-size: 13px; }
 
   <section class="product" id="carvable" aria-labelledby="carvable-name">
     <div class="head">
-      <span class="kicker"><b>01</b> · Blender add-on · version 1.0.0</span>
+      <span class="kicker"><b>01</b> · Blender add-on · version 1.0.1</span>
       <h2 id="carvable-name">Carvable</h2>
       <div class="tags">
         <span class="tag gold">Ready for release</span>
@@ -189,7 +189,7 @@ footer a.mail { font-size: 13px; }
         <li><b>Tool check.</b> Pick a tapered ball nose, ball nose, flat end mill or V-bit and its size. The preview colours every spot the bit cannot reach and reports the uncut thickness. <i>Export as Carved</i> writes the surface the bit will actually leave.</li>
         <li><b>Depth compression with detail kept.</b> Linear by default; a gradient-domain mode (after Weyrich et al., SIGGRAPH 2007) squeezes deep scenes while fine texture survives.</li>
         <li><b>16-bit everywhere.</b> 16-bit PNG and TIFF and 32-bit EXR are read without colour management, so every level of a height map is kept. 8-bit stepping is smoothed away.</li>
-        <li><b>Outputs for CAM.</b> A closed (watertight) STL in millimetres and a 16-bit PNG height map with a dimensions file for Vectric, Carveco, PixelCNC and others.</li>
+        <li><b>Outputs for CAM.</b> A closed (watertight) STL in millimetres and a 16-bit PNG height map with a dimensions file for Vectric, Carveco, PixelCNC and others. The STL uses an adaptive mesh: walls at any angle stay straight instead of saw-toothed, within 0.02 mm of the height map by default.</li>
       </ul>
 
       <div class="spec">
@@ -203,7 +203,8 @@ footer a.mail { font-size: 13px; }
             <tr><th>Live preview</th><td>≈ 0.5 s per change (1200 × 1200 px image)</td></tr>
             <tr><th>Export, 200 mm at 10 px/mm</th><td>≈ 1 s, 0.2 GB memory</td></tr>
             <tr><th>Export, 600 mm at 10 px/mm</th><td>≈ 7 s, 1.7 GB memory</td></tr>
-            <tr><th>Automated tests</th><td>84, on Blender 4.5.14 LTS, 5.0.1, 5.1.2 and 5.2.2 LTS</td></tr>
+            <tr><th>STL tolerance</th><td>0.02 mm from the height map (default); walls straight at any angle</td></tr>
+            <tr><th>Automated tests</th><td>89, on Blender 4.5.14 LTS, 5.0.1, 5.1.2 and 5.2.2 LTS</td></tr>
             <tr><th>Network</th><td>none: no license server, no telemetry</td></tr>
           </tbody>
         </table>
