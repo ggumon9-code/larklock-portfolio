@@ -78,6 +78,16 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 .pick a:hover img { transform: scale(1.04); }
 .pick h2 { font-size: 32px; line-height: 1.1; margin: 16px 0 6px; }
 .pick a:hover h2 { color: var(--brass); }
+.pick video { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.duo .ph { position: relative; }
+.duo .ph::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(10, 9, 8, .72)); pointer-events: none; }
+.duo .mm { position: absolute; z-index: 1; bottom: 14px; font: 500 18px/1 var(--body); color: #e6c98f; }
+.duo .mm.l { left: 14px; } .duo .mm.r { right: 14px; }
+.duo .film-ctl { top: 0; left: 0; right: 0; aspect-ratio: 16 / 9; justify-content: center; align-items: flex-end; padding-bottom: 6px; pointer-events: none; }
+.duo .film-btn { pointer-events: auto; width: 34px; height: 34px; padding: 0; font-size: 0; display: grid; place-items: center; }
+.duo .film-btn { position: relative; }
+.duo .film-btn::before { content: ""; position: absolute; inset: 0; margin: auto; width: 9px; height: 11px; border: solid currentColor; border-width: 0 3px; }
+.duo .film-btn[data-s="Play"]::before { border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; width: 0; height: 0; left: 3px; }
 .pick p { color: var(--ink-soft); font-size: 17px; line-height: 1.5; }
 .pick .st { display: block; margin-top: 10px; color: var(--brass); font-weight: 500; }
 @media (max-width: 760px) { .pick { grid-template-columns: minmax(0, 1fr); gap: 30px; } }
@@ -176,7 +186,7 @@ footer a.mail { font-size: 15px; }
 
 <nav class="pick wrap" aria-label="The three add-ons">
   <a href="#carvable"><div class="ph"><img src="card_carvable.jpg" width="960" height="540" alt=""></div><h2>Carvable</h2><p>Turns a picture into a relief you can carve or 3D print.</p><span class="st">Available on Superhive</span></a>
-  <a href="#framekeeper"><div class="ph"><img src="card_framekeeper.jpg" width="960" height="540" alt=""></div><h2>Framekeeper</h2><p>Camera moves that keep a product in frame in every video format.</p><span class="st">Coming after Carvable</span></a>
+  <div class="film duo"><a href="#framekeeper"><div class="ph"><video muted loop playsinline preload="metadata" poster="card_framekeeper.jpg" width="1200" height="676" aria-label="One camera move on two products: a 2 cm gold ring and a 1 m leather armchair, framed alike"><source src="card_framekeeper.mp4" type="video/mp4"></video><span class="mm l">2 cm</span><span class="mm r">1 m</span></div><h2>Framekeeper</h2><p>Camera moves that keep a product in frame in every video format.</p><span class="st">Coming after Carvable</span></a><div class="film-ctl"><button type="button" class="film-btn" aria-label="Play or pause the Framekeeper preview">Play</button></div></div>
   <a href="#stairwright"><div class="ph"><img src="card_stairwright.jpg" width="960" height="540" alt=""></div><h2>Stairwright</h2><p>Builds stairs and railings and checks them against building rules.</p><span class="st">Coming after Framekeeper</span></a>
 </nav>
 
@@ -201,7 +211,7 @@ footer a.mail { font-size: 15px; }
       <h2 id="carvable-name">Carvable</h2>
       <div class="tags">
         <span class="tag gold">Available on Superhive</span>
-        <span class="tag">Blender 4.5 LTS – 5.2 LTS</span>
+        <span class="tag">Blender 4.5 LTS – 5.3</span>
         <span class="tag">GPL-3.0-or-later</span>
       </div>
     </div>
@@ -230,7 +240,7 @@ footer a.mail { font-size: 15px; }
             <tr><th>Export, 200 mm at 10 px/mm</th><td>≈ 1 s, 0.2 GB memory</td></tr>
             <tr><th>Export, 600 mm at 10 px/mm</th><td>≈ 7 s, 1.7 GB memory</td></tr>
             <tr><th>STL tolerance</th><td>0.02 mm from the height map (default); walls straight at any angle</td></tr>
-            <tr><th>Automated tests</th><td>92, on Blender 4.5.14 LTS, 5.0.1, 5.1.2 and 5.2.2 LTS</td></tr>
+            <tr><th>Automated tests</th><td>93, on Blender 4.5.14 LTS, 5.0.1, 5.1.2, 5.2.2 LTS and 5.3.0</td></tr>
             <tr><th>Network</th><td>none: no license server, no telemetry</td></tr>
           </tbody>
         </table>
@@ -323,30 +333,36 @@ footer a.mail { font-size: 15px; }
 
     <div class="gallery">
       <figure>
-        <img src="framekeeper_01_same_shot_any_size-1200.jpg" srcset="framekeeper_01_same_shot_any_size-1200.jpg 1200w, framekeeper_01_same_shot_any_size.jpg 2400w" sizes="(min-width: 1120px) 1080px, 100vw" width="2400" height="1200" loading="lazy" alt="Three vertical frames from the same camera move: a gold signet ring, a carved walnut plate and a pale oak workbench, each framed the same way inside a dashed 9:16 safe zone">
-        <figcaption>Same shot, same frame: a 2 cm signet ring, a 20 cm carved plate and a 1.6 m workbench get the same framing.</figcaption>
-      </figure>
-      <figure>
-        <img src="framekeeper_02_three_sizes_four_formats-1200.jpg" srcset="framekeeper_02_three_sizes_four_formats-1200.jpg 1200w, framekeeper_02_three_sizes_four_formats.jpg 2400w" sizes="(min-width: 1120px) 1080px, 100vw" width="2400" height="1200" loading="lazy" alt="A grid of twelve frames: ring, plate and workbench in rows, the formats 9:16, 4:5, 1:1 and 16:9 in columns, all framed alike">
-        <figcaption>One camera move, three product sizes, four formats: the same moment of the same shot, framed alike.</figcaption>
+        <img src="framekeeper_v4_01_cover-1200.jpg" srcset="framekeeper_v4_01_cover-1200.jpg 1200w, framekeeper_v4_01_cover.jpg 2400w" sizes="(min-width: 1120px) 1080px, 100vw" width="2400" height="1200" loading="lazy" alt="A 2 cm gold ring and a 1 m leather armchair on dark marble, framed alike by the same camera move">
+        <figcaption>Same shot, any size: a 2 cm ring and a 1 m armchair fill the frame the same way.</figcaption>
       </figure>
       <div class="pair">
         <figure>
-          <img src="framekeeper_03_vertical_safe_zone-1200.jpg" srcset="framekeeper_03_vertical_safe_zone-1200.jpg 1200w, framekeeper_03_vertical_safe_zone.jpg 2400w" sizes="(min-width: 1120px) 530px, (min-width: 720px) 50vw, 100vw" width="2400" height="1200" loading="lazy" alt="A phone showing a vertical video of the signet ring, with the safe zone drawn above the captions and buttons">
-          <figcaption>In 9:16 the product stays clear of the captions and buttons of vertical video apps.</figcaption>
+          <img src="framekeeper_v4_02_every_size-1200.jpg" srcset="framekeeper_v4_02_every_size-1200.jpg 1200w, framekeeper_v4_02_every_size.jpg 2400w" sizes="(min-width: 1120px) 530px, (min-width: 720px) 50vw, 100vw" width="2400" height="1200" loading="lazy" alt="Four frames of one camera move: a gold ring, a perfume bottle, a brass vase and a leather armchair, from 2 cm to 1 m">
+          <figcaption>One camera move on four products, from 2 cm to 1 m.</figcaption>
         </figure>
         <figure>
-          <img src="framekeeper_05_capture_from_camera-1200.jpg" srcset="framekeeper_05_capture_from_camera-1200.jpg 1200w, framekeeper_05_capture_from_camera.jpg 2400w" sizes="(min-width: 1120px) 530px, (min-width: 720px) 50vw, 100vw" width="2400" height="1200" loading="lazy" alt="Left: a hand-keyed 16:9 camera move on the carved plate. Right: the same move replayed on the ring in 9:16">
-          <figcaption>Capture from Camera: an old hand-keyed 16:9 move, replayed on another product in 9:16.</figcaption>
+          <img src="framekeeper_v4_03_every_format-1200.jpg" srcset="framekeeper_v4_03_every_format-1200.jpg 1200w, framekeeper_v4_03_every_format.jpg 2400w" sizes="(min-width: 1120px) 530px, (min-width: 720px) 50vw, 100vw" width="2400" height="1200" loading="lazy" alt="The same brass vase framed in 9:16, 1:1 and 16:9">
+          <figcaption>One animation, framed again for 9:16, 1:1 and 16:9.</figcaption>
         </figure>
       </div>
       <figure>
-        <img src="framekeeper_06_shot_library-1200.jpg" srcset="framekeeper_06_shot_library-1200.jpg 1200w, framekeeper_06_shot_library.jpg 2400w" sizes="(min-width: 1120px) 1080px, 100vw" width="2400" height="1200" loading="lazy" alt="Fourteen frames of the gold signet ring, one from each shot in the library, each labelled with the shot's name">
-        <figcaption>14 hand-made shots, each adjustable: length, speed, size, lens, turn and height.</figcaption>
+        <img src="framekeeper_v4_05_check_shots-1200.jpg" srcset="framekeeper_v4_05_check_shots-1200.jpg 1200w, framekeeper_v4_05_check_shots.jpg 2400w" sizes="(min-width: 1120px) 1080px, 100vw" width="2400" height="1200" loading="lazy" alt="Two frames from Check Shots. Left: the armchair hides the vase, reported as hidden in frames 76 to 173. Right: the vase is clear, 210 frames checked, no problems">
+        <figcaption>Check Shots reports the frames where something hides the product. After a change of angle: 210 frames, no problems.</figcaption>
       </figure>
+      <div class="pair">
+        <figure>
+          <img src="framekeeper_v4_04_captions-1200.jpg" srcset="framekeeper_v4_04_captions-1200.jpg 1200w, framekeeper_v4_04_captions.jpg 2400w" sizes="(min-width: 1120px) 530px, (min-width: 720px) 50vw, 100vw" width="2400" height="1200" loading="lazy" alt="Two phones with a perfume bottle. Left: cropped from 16:9, the captions cover the bottle. Right: Framekeeper keeps it inside the 9:16 safe zone">
+          <figcaption>In 9:16 the product stays clear of the captions and buttons of vertical video apps.</figcaption>
+        </figure>
+        <figure>
+          <img src="framekeeper_v4_06_capture-1200.jpg" srcset="framekeeper_v4_06_capture-1200.jpg 1200w, framekeeper_v4_06_capture.jpg 2400w" sizes="(min-width: 1120px) 530px, (min-width: 720px) 50vw, 100vw" width="2400" height="1200" loading="lazy" alt="Left: three frames of a camera move around an armchair. Right: the same move captured and re-framed for a 2 cm ring in 9:16">
+          <figcaption>Capture from Camera: your own move on an armchair, replayed on a 2 cm ring in 9:16.</figcaption>
+        </figure>
+      </div>
       <figure>
-        <img src="framekeeper_04_panel_in_blender-1200.jpg" srcset="framekeeper_04_panel_in_blender-1200.jpg 1200w, framekeeper_04_panel_in_blender.jpg 2400w" sizes="(min-width: 1120px) 1080px, 100vw" width="2400" height="1200" loading="lazy" alt="The Framekeeper panel in Blender's sidebar next to the camera view of the ring, with the safe zone drawn in the view">
-        <figcaption>Everything in one sidebar tab; the safe zone is drawn in the camera view.</figcaption>
+        <img src="framekeeper_v4_07_panel-1200.jpg" srcset="framekeeper_v4_07_panel-1200.jpg 1200w, framekeeper_v4_07_panel.jpg 2400w" sizes="(min-width: 1120px) 1080px, 100vw" width="2400" height="1200" loading="lazy" alt="The Framekeeper panel in Blender next to a perfume bottle, with 14 ready-made shots and 5 video formats">
+        <figcaption>Everything in one sidebar tab: 14 ready-made shots, 5 formats, and one click to check every frame.</figcaption>
       </figure>
     </div>
   </section>
@@ -357,7 +373,7 @@ footer a.mail { font-size: 15px; }
       <h2 id="stairwright-name">Stairwright</h2>
       <div class="tags">
         <span class="tag gold">Coming after Framekeeper</span>
-        <span class="tag">Blender 4.5 LTS – 5.2 LTS</span>
+        <span class="tag">Blender 4.5 LTS – 5.3</span>
         <span class="tag">Straight · L · U · spiral</span>
         <span class="tag">GPL-3.0-or-later</span>
       </div>
@@ -396,7 +412,7 @@ footer a.mail { font-size: 15px; }
             <tr><th>Rule presets</th><td>8: IRC 2024, IBC 2024, ADK 2013, NBC 2020, NCC housing, WT 2002 single- and multi-family, comfort; add your own as JSON</td></tr>
             <tr><th>Headroom check</th><td>rays every 10 mm; 2 million triangles over the stair in under 2 s</td></tr>
             <tr><th>Drawings</th><td>DXF R12 and SVG, read back: every outline closed, sizes within 0.08&nbsp;%</td></tr>
-            <tr><th>Automated tests</th><td>78, on Blender 4.5.14 LTS, 5.0.1, 5.1.2 and 5.2.2 LTS</td></tr>
+            <tr><th>Automated tests</th><td>78, on Blender 4.5.14 LTS, 5.0.1, 5.1.2, 5.2.2 LTS and 5.3.0</td></tr>
             <tr><th>Network</th><td>none: no license server, no telemetry</td></tr>
           </tbody>
         </table>
@@ -463,7 +479,7 @@ footer a.mail { font-size: 15px; }
 
   <section class="note" aria-labelledby="how">
     <h3 id="how">How our add-ons are made</h3>
-    <p>The code is written with an AI coding assistant (Claude by Anthropic), working to specifications written and approved by Larklock. Larklock chooses what to build and for whom, sets the goals and limits, reviews the results and makes the product decisions: scope, price, name, which camera shots go into the library and which stair styles ship. Every feature is covered by automated tests on Blender 4.5, 5.0, 5.1 and 5.2. The add-ons themselves contain no AI and work offline. The product images and demo films are rendered in Blender from each add-on’s own output, and every camera move in the Framekeeper media was computed by Framekeeper. The walnut and oak wood colours in the Carvable media and the Framekeeper images, and the out-of-focus workshop behind the Carvable bench, come from images generated with Google’s image model. The lion and wolf height maps in the Carvable images come from Larklock’s own relief collection, whose designs start from concept images made with Google’s image model and are turned into height maps with AI 3D and depth tools; Carvable builds the reliefs from those maps.</p>
+    <p>The code is written with an AI coding assistant (Claude by Anthropic), working to specifications written and approved by Larklock. Larklock chooses what to build and for whom, sets the goals and limits, reviews the results and makes the product decisions: scope, price, name, which camera shots go into the library and which stair styles ship. Every feature is covered by automated tests on Blender 4.5, 5.0, 5.1, 5.2 and 5.3. The add-ons themselves contain no AI and work offline. The product images and demo films are rendered in Blender from each add-on’s own output, and every camera move in the Framekeeper media was computed by Framekeeper. The walnut and oak wood colours in the Carvable media and the Framekeeper images, and the out-of-focus workshop behind the Carvable bench, come from images generated with Google’s image model. The lion and wolf height maps in the Carvable images come from Larklock’s own relief collection, whose designs start from concept images made with Google’s image model and are turned into height maps with AI 3D and depth tools; Carvable builds the reliefs from those maps.</p>
   </section>
 
 </main>
@@ -484,7 +500,7 @@ document.querySelectorAll(".film").forEach(film => {
   const v = film.querySelector("video");
   const playBtn = film.querySelector(".film-btn");
   let held = matchMedia("(prefers-reduced-motion: reduce)").matches;   // paused by choice
-  const sync = () => { playBtn.textContent = v.paused ? "Play" : "Pause"; };
+  const sync = () => { playBtn.textContent = playBtn.dataset.s = v.paused ? "Play" : "Pause"; };
   const play = () => v.play().catch(sync);
   ["play", "pause", "ended"].forEach(e => v.addEventListener(e, sync));
   playBtn.addEventListener("click", () => {
