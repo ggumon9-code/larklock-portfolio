@@ -407,6 +407,38 @@ footer a.mail { font-size: 13px; }
     </div>
   </section>
 
+  <section class="product" id="mountains" aria-labelledby="mountains-name">
+    <div class="head">
+      <span class="kicker"><b>From our bench</b> · rendered in Blender</span>
+      <h2 id="mountains-name">Real mountains</h2>
+    </div>
+    <p class="lead">This is Santa Maddalena in the Dolomites, 11 1/2 inches wide. The peaks, the slopes and the forest come from laser-scan elevation data. Nobody sculpted the mountains.</p>
+
+    <figure>
+      <img src="mountains_01_walnut.jpg" width="1600" height="960" loading="lazy" alt="Walnut relief of the church of Santa Maddalena below the Odle peaks, lit from a low side angle">
+      <figcaption>The finished relief in walnut, on travertine. A Cycles render of the exact file.</figcaption>
+    </figure>
+
+    <div class="cols">
+      <ul class="points">
+        <li><b>The scene.</b> Our own Python scripts read the open elevation data of South Tyrol, set the viewpoint in the meadow and press kilometres of depth into 33 mm.</li>
+        <li><b>The village.</b> The church and the houses are modelled in code from photographs, on their measured footprints and heights.</li>
+        <li><b>The files.</b> Carvable’s export engine, run from our scripts, wrote the closed STL and the 16-bit height map.</li>
+        <li><b>The pictures.</b> Blender and Cycles: one low light, CC0 wood and stone scans. Not a photo of a carved piece.</li>
+      </ul>
+      <div>
+        <p style="margin-bottom:24px">Turn it around in the browser and move the light yourself.</p>
+        <a class="buy" style="display:inline-block" href="https://larklock.com/shop/santa-maddalena/">See it on larklock.com</a>
+      </div>
+    </div>
+
+    <div class="pair">
+      <figure><img src="mountains_02_church.jpg" width="1200" height="900" loading="lazy" alt="Close view of the carved church tower, roof rows and spruce trees"><figcaption>The church, close up.</figcaption></figure>
+      <figure><img src="mountains_03_clay.jpg" width="1200" height="822" loading="lazy" alt="The same relief in plain grey"><figcaption>The same file in plain grey.</figcaption></figure>
+    </div>
+    <p style="color:var(--muted);font-size:14px;max-width:80ch">Data: Autonomous Province of Bolzano - South Tyrol (CC0); distant background from TINITALY 1.1 (Tarquini et al., INGV, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); building outlines © OpenStreetMap contributors (ODbL). Changed by Larklock. The data providers do not endorse this work.</p>
+  </section>
+
   <section class="note" aria-labelledby="how">
     <h3 id="how">How our add-ons are made</h3>
     <p>The code is written with an AI coding assistant (Claude by Anthropic), working to specifications written and approved by Larklock. Larklock chooses what to build and for whom, sets the goals and limits, reviews the results and makes the product decisions: scope, price, name, which camera shots go into the library and which stair styles ship. Every feature is covered by automated tests on Blender 4.5, 5.0, 5.1 and 5.2. The add-ons themselves contain no AI and work offline. The product images and demo films are rendered in Blender from each add-on’s own output, and every camera move in the Framekeeper media was computed by Framekeeper. The walnut and oak wood colours in the Carvable media and the Framekeeper images, and the out-of-focus workshop behind the Carvable bench, come from images generated with Google’s image model. The lion and wolf height maps in the Carvable images come from Larklock’s own relief collection, whose designs start from concept images made with Google’s image model and are turned into height maps with AI 3D and depth tools; Carvable builds the reliefs from those maps.</p>
